@@ -553,8 +553,10 @@ document.addEventListener("submit", async (event) => {
 async function startSite() {
   renderCategoriesIntoPage();
 
+  // Written for visitors on the public page, not for the owner: the owner's setup steps live in the
+  // REPLIES_DATABASE_URL comment and README.md, which a visitor cannot be expected to open.
   if (!isSharedStorageConfigured()) {
-    showStorageNotice("Replies are saved in this browser only. To show them to every visitor, connect a database (see README.md).");
+    showStorageNotice("Replies are saved in this browser only, so other visitors will not see them.");
   }
 
   try {
